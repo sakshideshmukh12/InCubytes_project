@@ -13,4 +13,11 @@ describe("GET /api/health", () => {
       service: "event-ticket-booking-api",
     });
   });
+
+  it("returns a JSON error for unknown API routes", async () => {
+    const response = await request(app).get("/api/unknown");
+
+    expect(response.status).toBe(404);
+    expect(response.body).toEqual({ error: "Not found" });
+  });
 });
